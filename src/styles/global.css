@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+/* Class-based dark mode */
+@variant dark (&:where(.dark, .dark *));
+
+/* === Custom Theme === */
+@theme {
+  /* Cyan/Teal accent */
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cffafe;
+  --color-accent-200: #a5f3fc;
+  --color-accent-300: #67e8f9;
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+  --color-accent-700: #0e7490;
+  --color-accent-800: #155e75;
+  --color-accent-900: #164e63;
+
+  /* Surface palette — light-friendly neutrals */
+  --color-surface-50: #f8fafc;
+  --color-surface-100: #f1f5f9;
+  --color-surface-200: #e2e8f0;
+  --color-surface-300: #cbd5e1;
+  --color-surface-400: #94a3b8;
+  --color-surface-500: #64748b;
+  --color-surface-600: #475569;
+  --color-surface-700: #334155;
+  --color-surface-800: #1e293b;
+  --color-surface-900: #0f172a;
+  --color-surface-950: #0a1118;
+
+  /* Tag colors */
+  --color-tag-cyan: #0891b2;
+  --color-tag-cyan-dark: #22d3ee;
+  --color-tag-pink: #db2777;
+  --color-tag-pink-dark: #f472b6;
+  --color-tag-orange: #ea580c;
+  --color-tag-orange-dark: #fb923c;
+  --color-tag-purple: #7c3aed;
+  --color-tag-purple-dark: #a78bfa;
+  --color-tag-green: #16a34a;
+  --color-tag-green-dark: #4ade80;
+
+  /* Fonts */
+  --font-heading: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+
+/* === Semantic color variables (swap on dark) === */
+:root {
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-header: rgba(248, 250, 252, 0.9);
+  --text: #334155;
+  --text-muted: #64748b;
+  --text-heading: #0f172a;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --logo-at: #94a3b8;
+  --logo-host: #475569;
+  --logo-bracket: #94a3b8;
+}
+
+:root.dark {
+  --bg: #0a1118;
+  --bg-card: rgba(15, 23, 42, 0.5);
+  --bg-header: rgba(10, 17, 24, 0.9);
+  --text: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-heading: #f1f5f9;
+  --border: #1e293b;
+  --border-strong: #334155;
+  --logo-at: #94a3b8;
+  --logo-host: #cbd5e1;
+  --logo-bracket: #64748b;
+}
+
+/* === Base Styles === */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-heading);
+  }
+
+  a {
+    color: var(--color-accent-600);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .dark a {
+    color: var(--color-accent-400);
+  }
+
+  a:hover {
+    color: var(--color-accent-500);
+  }
+
+  .dark a:hover {
+    color: var(--color-accent-300);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-500);
+    color: #ffffff;
+  }
+
+  /* Prose / article styles */
+  .prose {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .prose p {
+    margin-bottom: 1.5em;
+  }
+
+  .prose h2 {
+    font-size: 1.75rem;
+    margin-top: 2.5em;
+    margin-bottom: 0.75em;
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .prose h3 {
+    font-size: 1.375rem;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+  }
+
+  .prose img {
+    border-radius: 8px;
+    margin: 2em 0;
+  }
+
+  .prose blockquote {
+    border-left: 3px solid var(--color-accent-500);
+    padding-left: 1.25em;
+    margin: 1.5em 0;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .prose code {
+    background-color: var(--color-surface-100);
+    color: var(--color-accent-600);
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  .dark .prose code {
+    background-color: var(--color-surface-800);
+    color: var(--color-accent-300);
+  }
+
+  .prose pre {
+    background-color: var(--color-surface-900) !important;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5em;
+    overflow-x: auto;
+    margin: 1.5em 0;
+  }
+
+  .prose pre code {
+    background: none;
+    padding: 0;
+    color: var(--color-surface-200);
+    font-size: 0.875em;
+  }
+
+  .prose ul, .prose ol {
+    padding-left: 1.5em;
+    margin-bottom: 1.5em;
+  }
+
+  .prose li {
+    margin-bottom: 0.5em;
+  }
+
+  .prose strong {
+    color: var(--text-heading);
+    font-weight: 600;
+  }
+
+  .prose hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2em 0;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+  }
+
+  .prose th, .prose td {
+    border: 1px solid var(--border);
+    padding: 0.75em 1em;
+    text-align: left;
+  }
+
+  .prose th {
+    background-color: var(--color-surface-100);
+    font-weight: 600;
+    color: var(--text-heading);
+  }
+
+  .dark .prose th {
+    background-color: var(--color-surface-900);
+  }
+
+  .prose a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* Post/Project card hover animation */
+.post-card, .project-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.post-card:hover, .project-card:hover {
+  transform: translateX(5px);
+}
+
+@media (max-width: 768px) {
+  .post-card:hover, .project-card:hover {
+    transform: translateX(3px);
+  }
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

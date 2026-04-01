@@ -1,0 +1,24 @@
+---
+import { CATEGORIES, type Category } from '../consts';
+
+interface Props {
+	category: Category;
+	linked?: boolean;
+}
+
+const { category, linked = true } = Astro.props;
+const cat = CATEGORIES[category];
+---
+
+{linked ? (
+	<a
+		href={`/blog/category/${category}`}
+		class:list={['inline-block rounded px-2.5 py-0.5 font-mono text-xs no-underline transition-opacity hover:opacity-80', cat.badgeClass]}
+	>
+		{cat.label}
+	</a>
+) : (
+	<span class:list={['inline-block rounded px-2.5 py-0.5 font-mono text-xs', cat.badgeClass]}>
+		{cat.label}
+	</span>
+)}

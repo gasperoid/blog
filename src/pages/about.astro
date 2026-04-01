@@ -1,0 +1,52 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Skills from '../components/Skills.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`About | ${SITE_TITLE}`} description="About Gasperoid — the person behind the blog." />
+	</head>
+	<body>
+		<Header />
+		<main class="mx-auto max-w-3xl px-6 py-16">
+			<p class="mb-2 font-mono text-sm text-accent-600 dark:text-accent-400">// about</p>
+			<h1 class="mb-8 text-3xl font-bold text-surface-900 dark:text-surface-50">About</h1>
+
+			<div class="prose">
+				<p>
+					Hi, I'm the person behind <strong>Gasperoid</strong>.
+				</p>
+				<p>
+					I'm an engineer by trade, but I've never been "just" an engineer. I'm curious about
+					how things work — whether that's a distributed system, a combustion engine, a well-crafted
+					book, or a piece of furniture I can build with my own hands.
+				</p>
+				<p>
+					This blog is where I write about all of it. You'll find posts about
+					<strong>software development</strong>, <strong>car reviews</strong>,
+					<strong>hardware and gadgets</strong>, <strong>books worth reading</strong>,
+					and <strong>DIY projects</strong>.
+				</p>
+				<p>
+					The common thread? Curiosity, craftsmanship, and the joy of making things work.
+				</p>
+
+				<h2>Get in touch</h2>
+				<p>
+					You can find me on <a href="https://github.com/gasperoid">GitHub</a>,
+					<a href="https://twitter.com/gasperoid">Twitter/X</a>,
+					and <a href="https://linkedin.com/in/gasperoid">LinkedIn</a>.
+					Feel free to leave a comment on any post — I read them all.
+				</p>
+			</div>
+
+			<Skills />
+		</main>
+		<Footer />
+	</body>
+</html>

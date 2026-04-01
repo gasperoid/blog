@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES, SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Blog | ${SITE_TITLE}`} description="All posts from Gasperoid." />
+	</head>
+	<body>
+		<Header />
+		<main class="mx-auto max-w-4xl px-6 py-16">
+			<div class="mb-10" style="border-bottom: 1px solid var(--border); padding-bottom: 2rem;">
+				<p class="mb-2 font-mono text-sm text-accent-600 dark:text-accent-400">// all posts</p>
+				<h1 class="mb-3 text-3xl font-bold text-surface-900 dark:text-surface-50">Blog</h1>
+				<p class="text-surface-600 dark:text-surface-400">
+					Insights on development, cars, hardware, books, and DIY projects.
+				</p>
+			</div>
+
+			<div class="mb-10 flex flex-wrap items-center gap-2">
+				<a href="/blog" class="rounded border border-accent-400 bg-accent-50 dark:bg-accent-900/20 px-2.5 py-0.5 font-mono text-xs text-accent-700 dark:text-accent-400 no-underline">
+					All
+				</a>
+				{Object.entries(CATEGORIES).map(([key, _]) => (
+					<CategoryBadge category={key as keyof typeof CATEGORIES} />
+				))}
+			</div>
+
+			<div class="flex flex-col gap-6">
+				{posts.map((post) => (
+					<PostCard post={post} />
+				))}
+			</div>
+
+			{posts.length === 0 && (
+				<p class="py-12 text-center font-mono text-surface-500">No posts yet.</p>
+			)}
+		</main>
+		<Footer />
+	</body>
+</html>

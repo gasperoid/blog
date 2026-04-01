@@ -1,0 +1,40 @@
+---
+interface Props {
+	pageId: string;
+	pageTitle: string;
+	pageUrl: string;
+}
+
+const { pageId, pageTitle, pageUrl } = Astro.props;
+---
+
+<div class="mt-16 border-t border-surface-800 pt-10">
+	<h2 class="mb-2 text-2xl font-bold text-surface-100">Comments</h2>
+	<p class="mb-6 font-mono text-sm text-surface-500">// no login required — say what's on your mind</p>
+	<div id="cusdis_thread"
+		data-host="https://cusdis.com"
+		data-app-id="7ab3a3b5-b224-4549-9b34-3e2ac7eb89ea"
+		data-page-id={pageId}
+		data-page-url={pageUrl}
+		data-page-title={pageTitle}
+		data-theme="dark"
+	>
+	</div>
+</div>
+
+<style is:global>
+	/* Cusdis dark theme overrides */
+	#cusdis_thread iframe {
+		color-scheme: dark;
+	}
+</style>
+
+<script is:inline>
+	(function() {
+		var script = document.createElement('script');
+		script.src = 'https://cusdis.com/js/cusdis.es.js';
+		script.async = true;
+		script.defer = true;
+		document.body.appendChild(script);
+	})();
+</script>

@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import CategoryBadge from '../components/CategoryBadge.astro';
+import Comments from '../components/Comments.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'] & { id: string };
+
+const { id, title, description, pubDate, updatedDate, heroImage, category, tags } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={`${title} | Gasperoid`} description={description} />
+	</head>
+
+	<body>
+		<Header />
+		<main class="mx-auto max-w-3xl px-6 py-12">
+			<article>
+				<a href="/blog" class="mb-8 inline-block font-mono text-sm text-accent-600 dark:text-accent-400 hover:text-accent-500">
+					&larr; back to blog
+				</a>
+
+				<div class="mb-4 flex items-center gap-3 font-mono text-xs text-surface-500">
+					<FormattedDate date={pubDate} />
+					{updatedDate && (
+						<>
+							<span>·</span>
+							<span class="italic">Updated <FormattedDate date={updatedDate} /></span>
+						</>
+					)}
+					<span>·</span>
+					<span>5 min read</span>
+				</div>
+
+				<h1 class="mb-4 text-3xl font-bold leading-tight text-surface-900 dark:text-surface-50 md:text-4xl">
+					{title}
+				</h1>
+
+				<p class="mb-6 text-lg text-surface-600 dark:text-surface-400">
+					{description}
+				</p>
+
+				<div class="mb-8 flex flex-wrap gap-2">
+					<CategoryBadge category={category} />
+					{tags?.map((tag) => (
+						<span class="rounded border border-surface-200 dark:border-surface-700 bg-surface-100 dark:bg-surface-800/50 px-2.5 py-0.5 font-mono text-xs text-surface-500 dark:text-surface-400">
+							{tag}
+						</span>
+					))}
+				</div>
+
+				{heroImage && (
+					<div class="mb-10 overflow-hidden rounded-lg">
+						<Image
+							width={1020}
+							height={510}
+							src={heroImage}
+							alt={title}
+							class="w-full object-cover"
+						/>
+					</div>
+				)}
+
+				<div class="mb-10" style="border-top: 1px solid var(--border);"></div>
+
+				<div class="prose">
+					<slot />
+				</div>
+
+				<Comments
+					pageId={id}
+					pageTitle={title}
+					pageUrl={Astro.url.toString()}
+				/>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

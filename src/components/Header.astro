@@ -1,0 +1,64 @@
+---
+import { SITE_TITLE } from '../consts';
+
+const pathname = Astro.url.pathname;
+---
+
+<header style="background: var(--bg-header); border-bottom: 1px solid var(--border);" class="sticky top-0 z-50 backdrop-blur-md">
+	<div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+		<!-- Terminal-style logo -->
+		<a href="/" class="group flex items-center font-mono text-sm no-underline hover:no-underline" style="color: inherit;">
+			<span style="color: var(--logo-bracket);">[</span>
+			<span class="text-accent-500 dark:text-accent-400">gasperoid</span>
+			<span style="color: var(--logo-at);">@</span>
+			<span style="color: var(--logo-host);">gasperoid.com</span>
+			<span style="color: var(--logo-bracket);">:~$]</span>
+			<span class="ml-1 inline-block h-4 w-2 animate-pulse bg-accent-500 dark:bg-accent-400"></span>
+		</a>
+
+		<!-- Navigation + toggle -->
+		<div class="flex items-center gap-1">
+			{[
+				{ href: '/', label: 'Home', match: pathname === '/' },
+				{ href: '/blog', label: 'Blog', match: pathname.startsWith('/blog') },
+				{ href: '/projects', label: 'Projects', match: pathname === '/projects' },
+				{ href: '/about', label: 'About', match: pathname === '/about' },
+			].map(({ href, label, match }) => (
+				<a
+					href={href}
+					class:list={[
+						'rounded px-3 py-1.5 font-mono text-sm transition-colors no-underline',
+						match
+							? 'text-accent-600 dark:text-accent-400'
+							: 'text-surface-500 dark:text-surface-400 hover:text-surface-900 dark:hover:text-surface-100',
+					]}
+				>
+					{label}
+				</a>
+			))}
+
+			<!-- Dark mode toggle -->
+			<button
+				id="theme-toggle"
+				aria-label="Toggle dark mode"
+				class="ml-2 rounded p-2 text-surface-400 transition-colors hover:bg-surface-100 hover:text-surface-700 dark:text-surface-500 dark:hover:bg-surface-800 dark:hover:text-surface-300"
+			>
+				<!-- Sun (shown in dark mode) -->
+				<svg id="icon-sun" class="hidden h-4 w-4 dark:block" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+				</svg>
+				<!-- Moon (shown in light mode) -->
+				<svg id="icon-moon" class="block h-4 w-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+				</svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<script>
+	document.getElementById('theme-toggle')?.addEventListener('click', () => {
+		const isDark = document.documentElement.classList.toggle('dark');
+		localStorage.setItem('theme', isDark ? 'dark' : 'light');
+	});
+</script>

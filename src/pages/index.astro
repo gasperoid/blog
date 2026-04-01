@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import CategoryBadge from '../components/CategoryBadge.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES, SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const recentPosts = posts.slice(0, 6);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`${SITE_TITLE} — ${SITE_TAGLINE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+
+		<!-- Hero Section -->
+		<section style="border-bottom: 1px solid var(--border);">
+			<div class="mx-auto max-w-4xl px-6 py-20">
+				<p class="mb-3 font-mono text-sm text-accent-600 dark:text-accent-400">// {SITE_TAGLINE}</p>
+				<h1 class="mb-4 text-4xl font-bold tracking-tight text-surface-900 dark:text-surface-50 md:text-5xl">
+					Hi, I'm <span class="text-accent-600 dark:text-accent-400">{SITE_TITLE}</span>
+				</h1>
+				<p class="max-w-2xl text-lg text-surface-600 dark:text-surface-400">
+					{SITE_DESCRIPTION}
+				</p>
+				<div class="mt-8 flex flex-wrap gap-2">
+					{Object.entries(CATEGORIES).map(([key, _]) => (
+						<CategoryBadge category={key as keyof typeof CATEGORIES} />
+					))}
+				</div>
+			</div>
+		</section>
+
+		<main class="mx-auto max-w-4xl px-6 py-16">
+			<div class="mb-8 flex items-center justify-between">
+				<h2 class="text-2xl font-bold text-surface-900 dark:text-surface-100">Latest Posts</h2>
+				<a href="/blog" class="font-mono text-sm text-accent-600 dark:text-accent-400 transition-colors hover:text-accent-500 dark:hover:text-accent-300">
+					View all posts &rarr;
+				</a>
+			</div>
+
+			<div class="flex flex-col gap-6">
+				{recentPosts.map((post) => (
+					<PostCard post={post} />
+				))}
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>
